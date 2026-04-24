@@ -1,0 +1,1031 @@
+﻿.renovacao-pet-header {
+    background-color: var(--color-white);
+    border-bottom: 1px solid var(--color-light-gray);
+    color: var(--color-text-dark);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transform: translateY(0);
+    transition: transform 200ms ease, box-shadow 200ms ease;
+    will-change: transform;
+}
+
+.renovacao-pet-header.is-hidden {
+    transform: translateY(-88px);
+}
+
+.renovacao-pet-header.is-elevated {
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .renovacao-pet-header {
+        transition: none;
+    }
+}
+
+.renovacao-pet-header__nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    min-height: 88px;
+    padding: 0 var(--header-padding-x);
+    position: relative;
+    z-index: 2;
+}
+
+.renovacao-pet-header__brand img {
+    height: 40px;
+    width: 150px;
+    object-fit: contain;
+}
+
+.renovacao-pet-header__brand,
+.renovacao-pet-header__links a {
+    color: var(--color-text-dark);
+    text-decoration: none;
+}
+
+.renovacao-pet-header__brand {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.renovacao-pet-header__links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 18px;
+}
+.renovacao-pet-header__contact {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-5);
+    margin-left: auto;
+    color: var(--color-text-dark);
+    text-align: right;
+    text-decoration: none;
+}
+
+.renovacao-pet-header__contact span {
+    font-family: var(--font-base);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 18px;
+    letter-spacing: 0;
+}
+
+.renovacao-pet-header__contact-text {
+    display: inline;
+}
+
+.renovacao-pet-header__contact img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    flex: 0 0 auto;
+}
+
+.pet-stepper {
+    display: flex;
+    gap: var(--space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pet-stepper__item a {
+    color: #c8c8c8;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1;
+    text-decoration: none;
+}
+
+.pet-stepper__item a:focus-visible,
+.pet-stepper__item.is-active a {
+    color: var(--color-text-dark);
+}
+
+.pet-stepper__item.is-active a {
+    font-weight: 700;
+}
+
+.renovacao-pet-mobile-summary {
+    display: none;
+}
+
+.renovacao-pet-step-intro {
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.renovacao-pet-step-intro h1,
+.pet-selection h2 {
+    margin: 0 0 var(--space-2);
+}
+
+.renovacao-pet-step-intro p,
+.pet-selection p,
+.pet-selection-card p,
+.renovacao-pet-summary-box p,
+.renovacao-pet-terms {
+    margin: 0;
+}
+
+.pet-selection {
+    margin-top: var(--space-6);
+}
+
+.pet-selection__list {
+    display: grid;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+}
+
+.pet-selection-card {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-4);
+    width: 100%;
+    min-height: 96px;
+    border: 1px solid var(--color-border);
+    padding: var(--space-4) var(--space-5);
+    color: var(--color-text-dark);
+    font-family: var(--font-base);
+    text-align: left;
+    background-color: var(--color-white);
+    cursor: pointer;
+}
+
+.pet-selection-card.is-selected {
+    border-color: var(--color-primary);
+}
+
+.pet-selection-card.is-disabled {
+    color: var(--color-text-gray);
+    background-color: #fafafa;
+    cursor: not-allowed;
+}
+
+.pet-selection-card img {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.pet-selection-card h3 {
+    margin: 0 0 var(--space-1);
+    font-size: 14px;
+    line-height: 18px;
+}
+
+.pet-selection-card p,
+.renovacao-pet-summary-box p,
+.renovacao-pet-terms {
+    font-size: 14px;
+    line-height: 18px;
+}
+
+.pet-selection-card strong {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 20px;
+}
+
+.renovacao-pet-checkout__summary {
+    display: grid;
+    gap: var(--space-4);
+}
+
+@media (min-width: 768px) {
+    .renovacao-pet-checkout__summary {
+        position: sticky;
+        top: 110px;
+    }
+}
+
+.renovacao-pet-summary-details {
+    display: grid;
+    gap: var(--space-4);
+}
+
+.pet-summary-cards {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.pet-summary-cards.is-dragging {
+    cursor: grabbing;
+}
+
+.pet-summary-cards::-webkit-scrollbar {
+    display: none;
+}
+
+.pet-summary-cards__track {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0;
+    width: 100%;
+}
+
+.pet-summary-cards__item {
+    flex: 0 0 100%;
+    min-width: 0;
+}
+
+.pet-summary-cards__pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 14px;
+    margin-top: var(--space-1);
+}
+
+.pet-summary-cards__pagination:empty {
+    display: none;
+}
+
+.pet-summary-cards__dot {
+    width: 6px;
+    height: 6px;
+    flex: 0 0 auto;
+    border: 0;
+    border-radius: 50%;
+    padding: 0;
+    background-color: #c8c8c8;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.pet-summary-cards__dot.is-active,
+.pet-summary-cards__dot[aria-current="true"] {
+    background-color: var(--color-text-dark, #000000); 
+}
+
+.pet-card-preview {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 427 / 277;
+    overflow: hidden;
+}
+
+.pet-card-preview__template {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    -webkit-user-select: none;
+}
+
+.pet-card-preview__photo {
+    position: absolute;
+    top: 11%;
+    left: 8%;
+    width: 14%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    object-fit: cover;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    -webkit-user-select: none;
+}
+
+.pet-card-preview__data {
+    position: absolute;
+    top: 15%;
+    left: 26%;
+    display: grid;
+    gap: 1px;
+    padding: 2px 4px;
+    color: var(--color-white);
+    background-color: #df2f2f;
+    font-family: var(--font-base);
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 12px;
+    text-transform: uppercase;
+}
+
+.pet-card-preview__data strong {
+    font-size: inherit;
+    line-height: inherit;
+}
+
+.renovacao-pet-summary-box {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-4) var(--space-4);
+    background-color: var(--color-light-gray);
+}
+
+.renovacao-pet-summary-box__line,
+.renovacao-pet-summary-box__price,
+.renovacao-pet-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+}
+
+.renovacao-pet-summary-box__line {
+    justify-content: flex-start;
+}
+
+
+.renovacao-pet-summary-box__line--offer {
+    align-items: flex-start;
+}
+
+.renovacao-pet-summary-box__line--offer.is-hidden {
+    display: none;
+}
+
+.renovacao-pet-summary-box__line--offer > strong {
+    margin-left: auto;
+    color: var(--color-text-gray);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 18px;
+}
+
+.renovacao-pet-summary-box__price span,
+.renovacao-pet-summary-box__line--offer p,
+.renovacao-pet-summary-box__line--offer .renovacao-pet-summary-box__offer-label {
+    font-family: var(--font-base);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 18px;
+    letter-spacing: 0;
+}
+
+.renovacao-pet-summary-box__price span {
+    color: var(--color-text-dark);
+}
+
+.renovacao-pet-summary-box__line--offer p,
+.renovacao-pet-summary-box__line--offer .renovacao-pet-summary-box__offer-label {
+    color: var(--color-text-gray);
+}
+
+.renovacao-pet-summary-box__line img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.renovacao-pet-summary-box h2 {
+    margin: 0 0 var(--space-1);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 24px;
+}
+
+.renovacao-pet-total strong {
+    font-size: 16px;
+    line-height: 20px;
+}
+
+
+
+.renovacao-pet-back-link {
+    color: var(--color-text-dark);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 22px;
+    text-decoration: none;
+}
+
+.pet-offers {
+    display: grid;
+    gap: var(--space-7);
+    margin-top: var(--space-6);
+}
+
+.pet-offers-mobile-intro {
+    display: none;
+}
+
+.pet-offer-group {
+    display: grid;
+    gap: var(--space-4);
+}
+
+.pet-offer-group + .pet-offer-group {
+    border-top: 1px solid var(--color-border);
+    padding-top: var(--space-5);
+}
+
+.pet-offer-group__header h2,
+.pet-offer-group__header p {
+    margin: 0;
+}
+
+.pet-offer-group__header h2 {
+    margin-bottom: var(--space-1);
+}
+
+.pet-offer-group__list {
+    display: grid;
+    gap: var(--space-5);
+}
+
+.pet-offer-card {
+    display: grid;
+    grid-template-columns: 196px minmax(0, 1fr);
+    gap: var(--space-6);
+    align-items: start;
+}
+
+.pet-offer-card__image {
+    width: 100%;
+    max-height: 180px;
+    object-fit: contain;
+}
+
+.pet-offer-card__content h3,
+.pet-offer-card__content p {
+    margin: 0;
+}
+
+.pet-offer-card__content h3 {
+    margin-bottom: var(--space-1);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 24px;
+}
+
+.pet-offer-card__content p {
+    max-width: 280px;
+    font-size: 14px;
+    line-height: 18px;
+}
+
+.pet-offer-options {
+    min-width: 0;
+    border: 0;
+    margin: var(--space-5) 0 0;
+    padding: 0;
+}
+
+.pet-offer-options legend {
+    margin-bottom: var(--space-2);
+    color: var(--color-text-dark);
+    font-family: var(--font-condensed);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+    letter-spacing: 0;
+    text-transform: uppercase;
+}
+
+.pet-offer-options__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.pet-offer-options__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 71px;
+    height: 40px;
+    border: 1px solid #c8c8c8;
+    padding: 11px 15px;
+    color: var(--color-text-dark);
+    background-color: var(--color-white);
+    font-family: var(--font-base);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 18px;
+    letter-spacing: 0;
+    text-align: center;
+    cursor: pointer;
+}
+
+.pet-offer-options__button.is-selected {
+    border-color: var(--color-text-dark);
+}
+
+.pet-offer-card__pet {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 18px;
+}
+
+.pet-offer-card__pet img {
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+@media (max-width: 1180px) and (min-width: 768px) {
+    .pet-offer-card {
+        grid-template-columns: minmax(130px, 0.8fr) minmax(180px, 1fr);
+        gap: var(--space-5);
+    }
+
+    .pet-offer-options__button {
+        min-width: 64px;
+    }
+}
+
+@media (max-width: 920px) and (min-width: 768px) {
+    .pet-offer-card {
+        grid-template-columns: 1fr;
+        gap: var(--space-4);
+    }
+
+    .pet-offer-card__image {
+        width: min(320px, 100%);
+        max-height: none;
+        justify-self: center;
+    }
+
+    .pet-offer-card__content p {
+        max-width: 360px;
+    }
+
+    .pet-offer-options__list {
+        gap: var(--space-2);
+    }
+}
+
+.renovacao-pet-hero,
+.renovacao-pet-section {
+    display: grid;
+    gap: var(--space-8);
+}
+
+.renovacao-pet-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 480px);
+    align-items: center;
+}
+
+.renovacao-pet-hero__content {
+    max-width: 560px;
+}
+
+.renovacao-pet-hero__media {
+    display: grid;
+    grid-template-columns: 1fr 0.8fr;
+    gap: var(--space-4);
+    align-items: end;
+}
+
+.renovacao-pet-hero__media img,
+.renovacao-pet-offer img,
+.renovacao-pet-summary img {
+    width: 100%;
+    object-fit: contain;
+}
+
+.renovacao-pet-hero__media img:first-child {
+    border: 1px solid var(--color-border);
+}
+
+.renovacao-pet-benefits,
+.renovacao-pet-offers {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
+    margin-top: var(--space-9);
+}
+
+.renovacao-pet-benefits article,
+.renovacao-pet-offer,
+.renovacao-pet-summary {
+    border: 1px solid var(--color-border);
+    padding: var(--space-6);
+    background-color: var(--color-white);
+}
+
+.renovacao-pet-benefits img {
+    width: 24px;
+    height: 24px;
+    margin-bottom: var(--space-6);
+}
+
+.renovacao-pet-offer img {
+    height: 180px;
+    margin-bottom: var(--space-6);
+}
+
+.renovacao-pet-payment {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    align-items: start;
+}
+
+.renovacao-pet-summary img {
+    margin-bottom: var(--space-6);
+}
+
+.renovacao-pet-page__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-top: var(--space-7);
+}
+
+.renovacao-pet-page__action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.renovacao-pet-footer {
+    color: var(--color-text-dark);
+    background-color: var(--color-white);
+}
+
+.renovacao-pet-footer__support,
+.renovacao-pet-footer__legal {
+    padding-right: var(--footer-padding-x);
+    padding-left: var(--footer-padding-x);
+}
+
+.renovacao-pet-footer__support {
+    display: flex;
+    align-items: center;
+    gap: var(--space-10);
+    min-height: 80px;
+    background-color: var(--color-light-gray);
+}
+
+.renovacao-pet-footer__support-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 18px;
+}
+
+.renovacao-pet-footer__support-item--stacked {
+    align-items: center;
+}
+
+.renovacao-pet-footer__support-text {
+    display: flex;
+    flex-direction: column;
+    font-size: 11px;
+    line-height: 13px;
+}
+
+.renovacao-pet-footer__support-text span:first-child {
+    white-space: nowrap;
+}
+
+.renovacao-pet-footer__support-item img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    flex: 0 0 auto;
+}
+
+.renovacao-pet-footer__legal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-7);
+    min-height: 92px;
+    border-top: 1px solid var(--color-border);
+}
+
+.renovacao-pet-footer__links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-6);
+}
+
+.renovacao-pet-footer__links a,
+.renovacao-pet-footer__legal p {
+    margin: 0;
+    color: var(--color-text-dark);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 18px;
+    text-decoration: none;
+}
+
+.renovacao-pet-footer__links a.is-active {
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+@media (max-width: 1100px) {
+    .renovacao-pet-header__contact-text {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .renovacao-pet-header__nav {
+        align-items: center;
+        flex-direction: row;
+    }
+
+    .renovacao-pet-header__nav.is-hidden {
+        transform: translateY(-100%);
+        margin-bottom: -88px;
+    }
+
+    .pet-stepper {
+        display: flex;
+        gap: var(--space-4);
+    }
+
+    .renovacao-pet-header__contact {
+        margin-left: auto;
+    }
+
+    .renovacao-pet-header__contact-text {
+        display: none;
+    }
+
+    .renovacao-pet-header__links {
+        display: flex;
+        margin-left: auto;
+    }
+
+    .renovacao-pet-header__nav {
+        padding-top: var(--space-5);
+        padding-bottom: var(--space-5);
+    }
+
+    .renovacao-pet-header__links .pet-stepper__item a {
+        font-family: var(--font-base);
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 18px;
+        letter-spacing: 0;
+    }
+
+    .renovacao-pet-header__links .pet-stepper__item.is-active a {
+        color: var(--color-text-dark);
+        font-weight: 500;
+    }
+
+    .renovacao-pet-header__links .pet-stepper__item:not(.is-active) a {
+        color: #c8c8c8;
+        font-weight: 500;
+    }
+
+    .renovacao-pet-header__links .pet-stepper__item a[aria-current="step"] span {
+        margin-right: var(--space-1);
+    }
+
+    .renovacao-pet-header__links .pet-stepper__item a:not([aria-current="step"]) {
+        font-size: 0;
+    }
+
+    .renovacao-pet-header__links .pet-stepper__item a:not([aria-current="step"]) span {
+        font-size: 14px;
+    }
+
+    .renovacao-pet-mobile-summary {
+        display: block;
+        width: 100%;
+        color: var(--color-text-dark);
+        background-color: var(--color-light-gray);
+        font-family: var(--font-base);
+        font-size: 16px;
+        line-height: 20px;
+        text-align: left;
+    }
+
+    .renovacao-pet-mobile-summary summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 48px;
+        padding: 0 var(--header-padding-x);
+        cursor: pointer;
+        list-style: none;
+    }
+
+    .renovacao-pet-mobile-summary summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .renovacao-pet-mobile-summary summary::marker {
+        content: "";
+    }
+
+    .renovacao-pet-mobile-summary__label {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-2);
+    }
+
+    .renovacao-pet-mobile-summary__icon {
+        width: 14px;
+        height: 14px;
+        background-color: currentColor;
+        mask-image: url('../../images/icons/arrow.svg');
+        mask-position: center;
+        mask-repeat: no-repeat;
+        mask-size: contain;
+        -webkit-mask-image: url('../../images/icons/arrow.svg');
+        -webkit-mask-position: center;
+        -webkit-mask-repeat: no-repeat;
+        -webkit-mask-size: contain;
+    }
+
+    .renovacao-pet-mobile-summary[open] .renovacao-pet-mobile-summary__icon {
+        transform: rotate(180deg);
+    }
+
+    .renovacao-pet-mobile-summary strong {
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 22px;
+    }
+
+    .renovacao-pet-mobile-summary__content {
+        width: 100%;
+        box-sizing: border-box;
+        border-top: 1px solid var(--color-border);
+        padding: var(--space-4) var(--header-padding-x);
+        max-height: 80vh;
+        overflow-y: auto;
+    }
+
+    .renovacao-pet-mobile-summary__details {
+        display: grid;
+        gap: var(--space-4);
+        width: 100%;
+    }
+
+    .renovacao-pet-mobile-summary__details .renovacao-pet-summary-details,
+    .renovacao-pet-mobile-summary__details .renovacao-pet-summary-box,
+    .renovacao-pet-mobile-summary__details .renovacao-pet-total,
+    .renovacao-pet-mobile-summary__details .renovacao-pet-terms {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .renovacao-pet-mobile-summary__content .pet-stepper {
+        display: none;
+    }
+
+    .renovacao-pet-hero,
+    .renovacao-pet-checkout,
+    .renovacao-pet-payment,
+    .renovacao-pet-benefits,
+    .renovacao-pet-offers {
+        grid-template-columns: 1fr;
+    }
+
+    .renovacao-pet-page.content-shell {
+        padding-inline: 15px;
+    }
+
+    .renovacao-pet-checkout {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--space-6);
+    }
+
+    .renovacao-pet-checkout__summary {
+        display: contents;
+    }
+
+    .renovacao-pet-checkout__main {
+        order: 2;
+        width: min(100%, 536px);
+    }
+
+    .pet-offer-card {
+        grid-template-columns: 1fr;
+        gap: var(--space-4);
+    }
+
+    .pet-offer-card__image {
+        max-height: none;
+        justify-self: center;
+    }
+
+    .pet-offer-options__button {
+        min-width: 71px;
+    }
+
+    .renovacao-pet-checkout__main .renovacao-pet-step-intro {
+        display: none;
+    }
+
+    .pet-offers-mobile-intro {
+        display: block;
+        margin-bottom: var(--space-6);
+    }
+
+    .pet-offers-mobile-intro h1,
+    .pet-offers-mobile-intro p {
+        margin: 0;
+    }
+
+    .pet-offers-mobile-intro h1 {
+        margin-bottom: var(--space-3);
+    }
+
+    .pet-offers {
+        margin-top: 0;
+    }
+
+    .pet-offer-group__header h2 {
+        display: none;
+    }
+
+    .pet-offer-group__header p {
+        display: none;
+    }
+
+    .pet-offer-card__content h3 {
+        margin-top: var(--space-5);
+    }
+
+    .renovacao-pet-checkout__summary > .renovacao-pet-summary-details {
+        display: none;
+    }
+
+    .renovacao-pet-page__action {
+        order: 3;
+        max-width: 536px;
+        width: 100%;
+    }
+
+    .renovacao-pet-back-link {
+        order: 4;
+        width: min(100%, 536px);
+    }
+
+    .pet-summary-cards {
+        width: min(calc(100vw - 30px), var(--checkout-summary-column-width));
+        order: 1;
+        justify-self: center;
+        align-self: center;
+    }
+
+    .pet-summary-cards__pagination {
+        order: 1;
+        align-self: center;
+    }
+
+    .renovacao-pet-footer__support {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: var(--space-5);
+        min-height: 0;
+        padding: var(--space-6) var(--header-padding-x);
+    }
+
+    .renovacao-pet-footer__legal {
+        display: block;
+        min-height: 0;
+        padding: var(--space-6) var(--header-padding-x);
+    }
+
+    .renovacao-pet-footer__links {
+        align-items: flex-start;
+        gap: var(--space-5) var(--space-6);
+    }
+
+    .renovacao-pet-footer__legal p {
+        margin-top: var(--space-6);
+    }
+
+    .renovacao-pet-footer__links a,
+    .renovacao-pet-footer__legal p {
+        font-size: 14px;
+        line-height: 18px;
+    }
+
+}

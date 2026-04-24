@@ -1,0 +1,32 @@
+@model PetOfferViewModel
+
+<article class="pet-offer-card" data-pet-offer-card data-pet-id="@Model.PetId" data-product-id="@Model.Product.Id" data-group-title="@Model.GroupTitle">
+    <img class="pet-offer-card__image" src="@Url.Content(Model.Product.ImagePath)" alt="@Model.Product.ImageAlt" />
+
+    <div class="pet-offer-card__content">
+        <h3>@Model.Product.Name</h3>
+        <p>@Model.Product.Description</p>
+
+        <fieldset class="pet-offer-options">
+            <legend>@Model.Product.OptionLabel</legend>
+
+            <div class="pet-offer-options__list">
+                @foreach (var option in Model.Product.Options)
+                {
+                    <button class="pet-offer-options__button @(option.IsSelected ? "is-selected" : "")"
+                            type="button"
+                            data-offer-option
+                            data-option-value="@option.Value"
+                            aria-pressed="@option.IsSelected.ToString().ToLowerInvariant()">
+                        @option.Label
+                    </button>
+                }
+            </div>
+        </fieldset>
+
+        <div class="pet-offer-card__pet">
+            <img src="@Url.Content(Model.PetImagePath)" alt="@Model.PetImageAlt" />
+            <span>@Model.PetName</span>
+        </div>
+    </div>
+</article>

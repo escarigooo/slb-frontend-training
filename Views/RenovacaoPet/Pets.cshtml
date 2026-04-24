@@ -1,0 +1,85 @@
+@model PetsStepViewModel
+
+@{
+    ViewData["Title"] = "Renovação Pet";
+    ViewData["HeaderType"] = "RenovacaoPet";
+    ViewData["RenovacaoPetStep"] = 1;
+    var selectedPets = Model.Pets.Where(pet => pet.IsSelected && !pet.IsDisabled).ToList();
+    var selectedCount = selectedPets.Count;
+    var selectedTotal = selectedPets.Sum(pet => pet.PriceAmount);
+    var selectedTotalLabel = selectedTotal.ToString("N2", new System.Globalization.CultureInfo("pt-PT")) + "€";
+    ViewData["RenovacaoPetTotal"] = selectedTotalLabel;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/renovacao-pet.css" asp-append-version="true" />
+}
+
+<article class="renovacao-pet-page content-shell page-block">
+    <div class="checkout-layout renovacao-pet-checkout">
+        <section class="renovacao-pet-checkout__main" aria-labelledby="renovacao-pet-title">
+            <header class="renovacao-pet-step-intro">
+                <h1 id="renovacao-pet-title" class="section-title">Inicia a renovação Benfica Pet</h1>
+                <p class="lead-text">E aproveita uma oferta para o teu animal de estimação.</p>
+            </header>
+
+            <section class="pet-selection" aria-labelledby="pet-selection-title">
+                <h2 id="pet-selection-title" class="subsection-title">Animais de Estimação</h2>
+                <p class="description-text">Seleciona os animais de estimação para renovação.</p>
+
+                <partial name="~/Views/Shared/RenovacaoPet/_PetSelectionList.cshtml" model="Model.Pets" />
+            </section>
+        </section>
+
+        <aside class="renovacao-pet-checkout__summary" aria-label="Resumo da renovação" data-pet-summary>
+            <div class="pet-summary-cards" aria-label="Cartões Benfica Pet selecionados">
+                <div class="pet-summary-cards__track" data-pet-summary-track>
+                    @foreach (var pet in selectedPets)
+                    {
+                        <article class="pet-summary-cards__item" data-summary-pet-id="@pet.Id">
+                            <div class="pet-card-preview">
+                                <img class="pet-card-preview__template" src="@Url.Content(pet.SummaryCardImagePath)" alt="@pet.SummaryCardAlt" draggable="false" />
+                                <img class="pet-card-preview__photo" src="@Url.Content(pet.ImagePath)" alt="@pet.ImageAlt" draggable="false" />
+                                <div class="pet-card-preview__data" aria-label="Dados do cartao Benfica Pet">
+                                    <strong>NOME @pet.Name</strong>
+                                    <span>DESDE @pet.MemberSinceLabel</span>
+                                </div>
+                            </div>
+                        </article>
+                    }
+                </div>
+            </div>
+            <div class="pet-summary-cards__pagination" data-pet-summary-pagination aria-label="Cartoes selecionados"></div>
+
+            <div class="renovacao-pet-summary-details" data-renovacao-summary-details>
+                <section class="renovacao-pet-summary-box" aria-label="Detalhe do resumo">
+                    <div class="renovacao-pet-summary-box__line">
+                        <img src="~/images/renovacao-pet/brand/card-pet.png" alt="" />
+                        <div>
+                            <h2>Benfica Pet</h2>
+                            <p><span data-selected-pet-count>@selectedCount</span>x Renovação</p>
+                        </div>
+                    </div>
+                    <div class="renovacao-pet-summary-box__price" style="margin-left: 60px;">
+                        <span>PVP</span>
+                        <strong data-selected-pet-pvp>@selectedTotalLabel</strong>
+                    </div>
+                </section>
+
+                <div class="renovacao-pet-total">
+                    <strong>Total</strong>
+                    <strong data-selected-pet-total>@selectedTotalLabel</strong>
+                </div>
+
+                <p class="renovacao-pet-terms">Condições do registo Benfica Pet válidas pelo período de 1 ano.</p>
+            </div>
+
+            <a class="button-dark renovacao-pet-page__action" asp-controller="RenovacaoPet" asp-action="Ofertas">Continuar</a>
+            <a class="renovacao-pet-back-link" asp-controller="Home" asp-action="Index">‹ Voltar</a>
+        </aside>
+    </div>
+</article>
+
+@section Scripts {
+    <script src="~/js/renovacao-pet.js" asp-append-version="true"></script>
+}

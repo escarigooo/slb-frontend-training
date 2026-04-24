@@ -1,0 +1,131 @@
+.campanha a:focus-visible,
+.campanha button:focus-visible,
+.campanha summary:focus-visible {
+    outline: 3px solid var(--color-focus-blue);
+    outline-offset: 4px;
+}
+
+.campanha__hero {
+    max-width: 1440px;
+}
+
+.hero-image {
+    height: 400px;
+    object-position: 50% 75%;
+}
+
+.logo-campanha {
+    width: 200px;
+}
+
+.hero-logo {
+    position: relative;
+    z-index: 10;
+    margin-top: -125px;
+}
+
+.campanha__category,
+.campanha__partner-name {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 16px;
+    color: var(--color-primary);
+}
+
+.campanha__category {
+    margin-top: 40px;
+    margin-bottom: 4px;
+}
+
+.campanha__share-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.campanha__share-button:hover img,
+.campanha__share-button:focus-visible img {
+    filter: contrast(140%);
+}
+
+.campanha__discount-summary {
+    min-height: 100px;
+}
+
+.desconto {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-primary);
+}
+
+.descricao-desconto {
+    font-size: 20px;
+    line-height: 24px;
+    color: var(--color-text-gray);
+}
+
+.campanha__discount-secondary,
+.campanha__partner-discount {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-text-dark);
+}
+
+.campanha__banner {
+    min-height: 160px;
+}
+
+.campanha__offer,
+.campanha__stores {
+    background-color: var(--color-white);
+}
+
+.campanha__stores {
+    background-color: var(--color-light-gray);
+}
+
+.campanha__button-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+@media (max-width: 767.98px) {
+    .campanha .hero-image {
+        height: 280px;
+    }
+
+    .campanha .hero-logo {
+        margin-top: -80px;
+    }
+
+    .campanha__discount-summary {
+        min-height: 0;
+        padding-bottom: 24px;
+    }
+
+    .campanha .btn-benfica,
+    .campanha .btn-descontos,
+    .campanha__button-link {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .campanha *,
+    .campanha *::before,
+    .campanha *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}

@@ -1,0 +1,132 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400&family=Roboto:wght@300;400;500;700&display=swap');
+
+:root {
+    --color-primary: #C30000;
+    --color-text-dark: #242424;
+    --color-text-gray: #888888;
+    --color-focus-blue: #258cfb;
+    --color-white: #ffffff;
+    --color-light-gray: #F4F4F4;
+    --color-border: #E8E8E8;
+    --font-base: 'Roboto', sans-serif;
+    --font-condensed: 'Roboto Condensed', sans-serif;
+    --layout-max-width: 1440px;
+    --content-max-width: 1080px;
+    --header-padding-x: 24px;
+    --footer-padding-x: 48px;
+    --page-padding-x: 24px;
+    --page-padding-top: 48px;
+    --page-padding-bottom: 80px;
+    --checkout-main-column-width: 536px;
+    --checkout-summary-column-width: 427px;
+    --checkout-column-gap: 80px;
+    --title-font-size: 24px;
+    --title-font-weight: 500;
+    --title-line-height: 18px;
+    --subsection-title-font-size: 18px;
+    --subsection-title-font-weight: 500;
+    --subsection-title-line-height: 24px;
+    --lead-text-font-size: 18px;
+    --lead-text-line-height: 24px;
+    --description-text-font-size: 14px;
+    --description-text-line-height: 18px;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-7: 32px;
+    --space-8: 40px;
+    --space-9: 48px;
+    --space-10: 56px;
+    --space-11: 80px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    position: relative;
+    min-height: 100%;
+    font-size: 14px;
+}
+
+body {
+    margin-bottom: 60px;
+    font-family: var(--font-base);
+    color: var(--color-text-dark);
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+h1,
+.heading-1 {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0;
+}
+
+h2,
+.heading-2 {
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0;
+}
+
+h3,
+.heading-3 {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0;
+    color: var(--color-text-dark);
+}
+
+p,
+.body-text {
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 26px;
+    letter-spacing: 0;
+}
+
+label,
+.eyebrow {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 16px;
+    letter-spacing: 0;
+    color: var(--color-primary);
+}
+
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem var(--color-white), 0 0 0 0.25rem var(--color-focus-blue);
+}
+
+.text-center a:focus-visible {
+    outline: 3px solid var(--color-focus-blue);
+    outline-offset: 4px;
+}
+
+.form-floating > .form-control-plaintext::placeholder,
+.form-floating > .form-control::placeholder {
+    color: var(--bs-secondary-color);
+    text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder,
+.form-floating > .form-control:focus::placeholder {
+    text-align: start;
+}

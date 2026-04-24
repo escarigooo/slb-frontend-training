@@ -1,0 +1,44 @@
+﻿@{
+    var renewalTotal = (string?)ViewData["RenovacaoPetTotal"] ?? "60,00â‚¬";
+}
+
+<header class="renovacao-pet-header" data-auto-hide-header>
+    <nav class="renovacao-pet-header__nav layout-shell" aria-label="NavegaÃ§Ã£o RenovaÃ§Ã£o Pet">
+        <a class="renovacao-pet-header__brand" asp-area="" asp-controller="Home" asp-action="Index">
+            <img src="~/images/renovacao-pet/brand/logo-pet.png" alt="RenovaÃ§Ã£o Pet" />
+        </a>
+        <div class="renovacao-pet-header__links">
+            <partial name="_RenovacaoPetStepper" />
+        </div>
+        <div class="renovacao-pet-header__actions d-flex align-items-center gap-3 ms-auto">
+            <a class="renovacao-pet-header__contact"
+               href="tel:+351932401904"
+               aria-label="Ligar para 932 401 904">
+                <span class="renovacao-pet-header__contact-text">
+                    <span>932 401 904</span>
+                    <span>(chamada para rede mÃ³vel nacional)</span>
+                </span>
+            </a>
+            <a class="renovacao-pet-header__profile" 
+               href="#" 
+               aria-label="Ãrea de Utilizador">
+                <img src="~/images/renovacao-pet/icons/user.png" alt="Utilizador" />
+            </a>
+        </div>
+    </nav>
+
+    <details class="renovacao-pet-mobile-summary">
+        <summary>
+            <span class="renovacao-pet-mobile-summary__label">
+                <span class="renovacao-pet-mobile-summary__icon" aria-hidden="true"></span>
+                Ver resumo
+            </span>
+            <strong data-selected-pet-total>@renewalTotal</strong>
+        </summary>
+
+        <div class="renovacao-pet-mobile-summary__content">
+            <partial name="_RenovacaoPetStepper" />
+            <div class="renovacao-pet-mobile-summary__details" data-mobile-summary-details></div>
+        </div>
+    </details>
+</header>

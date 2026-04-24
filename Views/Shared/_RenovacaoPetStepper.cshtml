@@ -1,0 +1,21 @@
+@{
+    var currentStep = (int?)ViewData["RenovacaoPetStep"] ?? 1;
+}
+
+<ol class="pet-stepper" aria-label="Progresso da renovação">
+    <li class="pet-stepper__item @(currentStep >= 1 ? "is-active" : "")">
+        <a asp-controller="RenovacaoPet" asp-action="Pets" aria-current="@(currentStep == 1 ? "step" : null)">
+            <span>1.</span> Pets
+        </a>
+    </li>
+    <li class="pet-stepper__item @(currentStep >= 2 ? "is-active" : "")">
+        <a asp-controller="RenovacaoPet" asp-action="Ofertas" aria-current="@(currentStep == 2 ? "step" : null)">
+            <span>2.</span> Ofertas
+        </a>
+    </li>
+    <li class="pet-stepper__item @(currentStep >= 3 ? "is-active" : "")">
+        <a asp-controller="RenovacaoPet" asp-action="Pagamento" aria-current="@(currentStep == 3 ? "step" : null)">
+            <span>3.</span> Pagamento
+        </a>
+    </li>
+</ol>

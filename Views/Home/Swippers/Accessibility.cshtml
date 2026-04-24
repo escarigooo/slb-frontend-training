@@ -1,0 +1,64 @@
+@{
+    ViewData["Title"] = "Swippers - Accessibility";
+    var templateImage = "~/images/renovacao-pet/brand/card-pet.png";
+    var totalSlides = 6;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/renovacao-pet.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/pages/swippers/shared.css" asp-append-version="true" />
+}
+
+<section class="content-shell page-block swippers-demo">
+    <header class="swippers-demo__header">
+        <a class="swippers-demo__back" asp-controller="Home" asp-action="Swippers">Voltar a Swippers</a>
+        <h1 class="swippers-demo__title">Embla Accessibility</h1>
+        <p class="swippers-demo__intro">Integração isolada do plugin de acessibilidade com botões, dots e live region.</p>
+    </header>
+
+    <div class="embla swippers-accessibility" data-embla-accessibility>
+        <div class="embla__viewport">
+            <div class="embla__container">
+                @for (var i = 0; i < totalSlides; i++)
+                {
+                    <article class="embla__slide">
+                        <div class="pet-card-preview swippers-accessibility__card">
+                            <img class="pet-card-preview__template"
+                                 src="@Url.Content(templateImage)"
+                                 alt="Cartão Benfica Pet"
+                                 draggable="false" />
+                        </div>
+                    </article>
+                }
+            </div>
+        </div>
+
+        <div class="embla__controls">
+            <div class="embla__buttons">
+                <button class="embla__button embla__button--prev" type="button">
+                    <svg class="embla__button__svg" viewBox="0 0 532 532" aria-hidden="true" focusable="false">
+                        <path fill="currentColor"
+                              d="M355.66 11.354c13.793-13.805 36.208-13.805 50.001 0 13.785 13.804 13.785 36.238 0 50.034L201.22 266l204.442 204.61c13.785 13.805 13.785 36.239 0 50.044-13.793 13.796-36.208 13.796-50.002 0a5994246.277 5994246.277 0 0 0-229.332-229.454 35.065 35.065 0 0 1-10.326-25.126c0-9.2 3.393-18.26 10.326-25.2C172.192 194.973 332.731 34.31 355.66 11.354Z"></path>
+                    </svg>
+                </button>
+
+                <button class="embla__button embla__button--next" type="button">
+                    <svg class="embla__button__svg" viewBox="0 0 532 532" aria-hidden="true" focusable="false">
+                        <path fill="currentColor"
+                              d="M176.34 520.646c-13.793 13.805-36.208 13.805-50.001 0-13.785-13.804-13.785-36.238 0-50.034L330.78 266 126.34 61.391c-13.785-13.805-13.785-36.239 0-50.044 13.793-13.796 36.208-13.796 50.002 0 22.928 22.947 206.395 206.507 229.332 229.454a35.065 35.065 0 0 1 10.326 25.126c0 9.2-3.393 18.26-10.326 25.2-45.865 45.901-206.404 206.564-229.332 229.52Z"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="embla__dots"></div>
+        </div>
+
+        <div class="embla__live-region" aria-live="polite" aria-atomic="true"></div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="https://unpkg.com/embla-carousel@9.0.0-rc01/embla-carousel.umd.js"></script>
+    <script src="https://unpkg.com/embla-carousel-accessibility@9.0.0-rc01/embla-carousel-accessibility.umd.js"></script>
+    <script src="~/js/swippers/accessibility.js" asp-append-version="true"></script>
+}

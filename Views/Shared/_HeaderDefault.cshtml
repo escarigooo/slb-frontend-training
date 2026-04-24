@@ -1,0 +1,47 @@
+<header class="default-site-header">
+    <nav class="navbar navbar-expand-lg default-site-header__nav layout-shell" aria-label="Navegação principal">
+        <div class="container-fluid default-site-header__container">
+            <a class="navbar-brand default-site-header__brand" asp-area="" asp-controller="Home" asp-action="Index">
+                <img class="default-site-header__brand-image" src="~/images/renovacao-pet/brand/logo-pet.png" alt="SLBFrontendTraining" />
+            </a>
+
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#defaultSiteNavbar"
+                    aria-controls="defaultSiteNavbar"
+                    aria-expanded="false"
+                    aria-label="Abrir menu de navegação">
+                <span class="navbar-toggler-icon default-site-header__toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse default-site-header__collapse" id="defaultSiteNavbar">
+                <ul class="navbar-nav default-site-header__links">
+                    <li class="nav-item">
+                        <a class="nav-link default-site-header__link" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link default-site-header__link" asp-area="" asp-controller="Home" asp-action="Campanha">Campanha</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link default-site-header__link" asp-area="" asp-controller="Home" asp-action="Swippers">Swippers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link default-site-header__link" asp-area="" asp-controller="RenovacaoPet" asp-action="Pets">Renovação Pet</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link default-site-header__link" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                    </li>
+                </ul>
+            </div>
+
+            <a class="default-site-header__contact d-none d-lg-inline-flex"
+               href="tel:+351932401904"
+               aria-label="Ligar para 932 401 904">
+                <span class="default-site-header__contact-number">932 401 904</span>
+                <span class="default-site-header__contact-note">(chamada para rede móvel nacional)</span>
+            </a>
+        </div>
+    </nav>
+</header>
+

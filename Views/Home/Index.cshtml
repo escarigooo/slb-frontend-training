@@ -1,0 +1,79 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+    ViewData["BodyClass"] = "home-index";
+}
+
+@section Styles {
+    <style>
+        body.home-index {
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 0;
+        }
+
+        body.home-index .main {
+            flex: 1 0 auto;
+            width: 100%;
+        }
+
+        body.home-index main {
+            width: 100%;
+        }
+
+        body.home-index footer {
+            margin-top: auto;
+        }
+
+        .home-index__hero {
+            width: 100%;
+            padding: clamp(56px, 8vw, 96px) 0;
+        }
+
+        .home-index__shell {
+            display: grid;
+            gap: 24px;
+            justify-items: center;
+            text-align: center;
+        }
+
+        .home-index__actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .home-index__actions .btn {
+            min-width: 208px;
+        }
+
+        @@media (max-width: 576px) {
+            .home-index__shell {
+                justify-items: stretch;
+            }
+
+            .home-index__actions {
+                flex-direction: column;
+            }
+
+            .home-index__actions .btn {
+                min-width: 0;
+                width: 100%;
+            }
+        }
+    </style>
+}
+
+<section class="home-index__hero">
+    <div class="home-index__shell content-shell">
+        <h1>Seja bem vindo!</h1>
+
+        <div class="home-index__actions">
+            <a asp-controller="Home" asp-action="Campanha" class="btn btn-primary">Aceder à Campanha</a>
+            <a asp-controller="Home" asp-action="Swippers" class="btn btn-primary">Swippers</a>
+            <a asp-controller="RenovacaoPet" asp-action="Pets" class="btn btn-primary">Renovação Pet</a>
+        </div>
+    </div>
+</section>
+

@@ -1,0 +1,35 @@
+@model IReadOnlyList<PetOptionViewModel>
+
+<div class="pet-selection__list">
+    @foreach (var pet in Model)
+    {
+        var stateClasses = string.Join(" ", new[]
+        {
+            pet.IsSelected ? "is-selected" : null,
+            pet.IsDisabled ? "is-disabled" : null
+        }.Where(className => !string.IsNullOrWhiteSpace(className)));
+
+        <button class="pet-selection-card @stateClasses"
+                type="button"
+                data-pet-card
+                data-pet-id="@pet.Id"
+                data-pet-name="@pet.Name"
+                data-pet-type="@pet.Type"
+                data-pet-image="@Url.Content(pet.ImagePath)"
+                data-pet-image-alt="@pet.ImageAlt"
+                data-pet-member-since="@pet.MemberSinceLabel"
+                data-pet-price-label="@pet.PriceLabel"
+                data-pet-price="@pet.PriceAmount.ToString(System.Globalization.CultureInfo.InvariantCulture)"
+                data-pet-card-image="@Url.Content(pet.SummaryCardImagePath)"
+                data-pet-card-alt="@pet.SummaryCardAlt"
+                aria-pressed="@pet.IsSelected.ToString().ToLowerInvariant()"
+                disabled="@pet.IsDisabled">
+            <img src="@Url.Content(pet.ImagePath)" alt="@pet.ImageAlt" />
+            <div>
+                <h3>@pet.Name</h3>
+                <p>@pet.Type</p>
+            </div>
+            <strong>@pet.PriceLabel</strong>
+        </button>
+    }
+</div>

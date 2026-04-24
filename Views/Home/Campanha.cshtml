@@ -1,0 +1,169 @@
+@{
+    ViewData["Title"] = "Campanha";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/campanha.css" asp-append-version="true" />
+}
+
+<article class="campanha">
+    <section class="container-fluid p-0 campanha__hero" aria-label="Campanha Espaço Casa">
+        <img class="w-100 object-fit-cover hero-image"
+             src="~/images/campanhas/espaco-casa/hero.jpg"
+             alt="Sala decorada com artigos para casa da campanha Espaço Casa" />
+    </section>
+
+    <section class="container pb-5 campanha__intro" aria-labelledby="campanha-titulo">
+        <div class="d-flex justify-content-between align-items-start gap-3">
+            <img class="logo-campanha hero-logo"
+                 src="~/images/campanhas/espaco-casa/logo.jpg"
+                 alt="Espaço Casa" />
+
+            <button class="campanha__share-button pt-4"
+                    type="button"
+                    aria-label="Partilhar campanha Espaço Casa">
+                <img src="~/images/icons/share.png" alt="" />
+            </button>
+        </div>
+
+        <p class="campanha__category">Casa e Decoração | Retalho</p>
+        <h1 id="campanha-titulo">Espaço Casa</h1>
+        <p class="col-md-10">A Espaço Casa é uma empresa portuguesa, líder no retalho especializado e na comercialização de utilidades e artigos para o lar. A marca nasceu em 2006 e tem vindo a consolidar a sua posição no mercado e junto dos clientes, contando já com mais de 70 lojas espalhadas em território nacional.</p>
+        <a href="#" class="saber-mais">Saber mais sobre a Espaço Casa</a>
+    </section>
+
+    <section class="container campanha__discount" aria-labelledby="desconto-titulo">
+        <div class="d-block d-md-flex align-items-center campanha__discount-summary">
+            <div class="d-block">
+                <h2 id="desconto-titulo" class="desconto mb-1">10% Sócio</h2>
+                <p class="campanha__discount-secondary mb-2">5% Adepto</p>
+            </div>
+
+            <p class="descricao-desconto mb-0 ms-md-5">Desconto em cartão em todas as transações</p>
+        </div>
+
+        <img class="w-100 object-fit-cover campanha__banner"
+             src="~/images/campanhas/espaco-casa/banner.jpg"
+             alt="Campanha de desconto Espaço Casa" />
+
+        <div class="w-100 p-4 border d-block d-md-flex align-items-center campanha__offer">
+            <div class="d-block">
+                <div class="promo" aria-label="Promoção de sessenta por cento">
+                    <img src="~/images/icons/discount.png" alt="" />
+                    <p>-60%</p>
+                </div>
+                <h2 class="pt-3">Até 60% Desconto</h2>
+                <p>Desconto em cartão em todas as transações entre 0€ e 50€.</p>
+            </div>
+            <div class="align-content-center ms-md-auto">
+                <button class="btn-benfica" type="button">Obter código</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="container py-5" aria-labelledby="lojas-titulo">
+        <div class="d-block d-md-flex campanha__stores">
+            <div class="p-5">
+                <img class="logo-campanha" src="~/images/campanhas/espaco-casa/logo.jpg" alt="Espaço Casa" />
+            </div>
+            <div class="align-content-center p-5">
+                <h2 id="lojas-titulo">Obtém descontos</h2>
+                <p>Conhece os pontos de venda onde podes aproveitar as Mais Vantagens SL Benfica.</p>
+                <div class="d-flex flex-column flex-md-row gap-3">
+                    <button class="btn-descontos" type="button">Ver lojas</button>
+                    <a class="btn-descontos campanha__button-link" href="#">Visitar site</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container condicoes-benfica py-5" aria-labelledby="condicoes-titulo">
+        <h2 id="condicoes-titulo" class="visually-hidden">Condições da campanha</h2>
+
+        <details>
+            <summary>Condições Descontos</summary>
+            <p>Desconto em cartão exclusivo para aderentes Mais Vantagens</p>
+        </details>
+
+        <details>
+            <summary>Condições Campanhas</summary>
+            <div class="accordion-content">
+                <h3>Vitaeasd orci nibh</h3>
+
+                <p>
+                    Morbi arcu sed donec phasellus risus placerat vivamus molestie. Eget enim nulla in tempor lacus dictumst elit. Feugiat accumsan in fermentum pretium ac morbi pellentesque molestie vulputate.
+                </p>
+
+                <div class="accordion-images" aria-hidden="true">
+                    <div></div>
+                    <div></div>
+                </div>
+
+                <p>
+                    Volutpat aliquet eu vulputate id eu gravida. Faucibus enim mauris et rhoncus interdum. Maecenas quis duis molestie ultrices.
+                </p>
+
+                <ul>
+                    <li>Benfica Official Store Estádio;</li>
+                    <li>Benfica Official Store Estádio;</li>
+                    <li>Benfica Official Store Estádio;</li>
+                    <li>Benfica Official Store Estádio;</li>
+                </ul>
+            </div>
+        </details>
+    </section>
+
+    <section class="container" aria-labelledby="parceiros-titulo">
+        <h2 id="parceiros-titulo" class="pb-4">Outros Parceiros</h2>
+
+        <div class="card-grid">
+            <article class="partner-card">
+                <div class="card-img">
+                    <img src="~/images/parceiros/amendoeira.png" alt="Amendoeira" />
+                </div>
+                <div class="px-2">
+                    <p class="campanha__partner-name">Amendoeira</p>
+                    <h3>10% Sócio</h3>
+                    <p class="campanha__partner-discount">5% Adepto</p>
+                    <p class="descricao-desconto">Desconto em cartão em todas as transações</p>
+                </div>
+            </article>
+
+            <article class="partner-card">
+                <div class="card-img">
+                    <img src="~/images/parceiros/douro-royal-valley.png" alt="Douro Royal Valley" />
+                </div>
+                <div class="px-2">
+                    <p class="campanha__partner-name">Douro Royal Valley</p>
+                    <h3>Até 14 cênt./ Sócio</h3>
+                    <p class="campanha__partner-discount">Até 7 cênt./ Adepto</p>
+                    <p class="descricao-desconto">Desconto em Cartão em todas as transações de Repsol Neotech, exclusivo para aderentes ao Mais Vantagens</p>
+                </div>
+            </article>
+
+            <article class="partner-card">
+                <div class="card-img">
+                    <img src="~/images/parceiros/figueirinha.png" alt="Figueirinha" />
+                </div>
+                <div class="px-2">
+                    <p class="campanha__partner-name">Figueirinha</p>
+                    <h3>4% Sócio</h3>
+                    <p class="campanha__partner-discount">2% Adepto</p>
+                    <p class="descricao-desconto">Desconto em cartão em todas as transações</p>
+                </div>
+            </article>
+
+            <article class="partner-card">
+                <div class="card-img">
+                    <img src="~/images/parceiros/live-in-holidays.png" alt="Live in Holidays" />
+                </div>
+                <div class="px-2">
+                    <p class="campanha__partner-name">Live in Holidays</p>
+                    <h3>9% Sócio</h3>
+                    <p class="campanha__partner-discount">4,5% Adepto</p>
+                    <p class="descricao-desconto">Desconto em cartão em todas as transações</p>
+                </div>
+            </article>
+        </div>
+    </section>
+</article>

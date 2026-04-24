@@ -1,0 +1,35 @@
+@{
+    ViewData["Title"] = "Swippers - Base";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/swippers/shared.css" asp-append-version="true" />
+}
+
+<section class="content-shell page-block swippers-demo">
+    <header class="swippers-demo__header">
+        <a class="swippers-demo__back" asp-controller="Home" asp-action="Swippers">Voltar a Swippers</a>
+        <h1 class="swippers-demo__title">Embla Base</h1>
+        <p class="swippers-demo__intro">Esta é a integração mínima do Embla. Sem plugins, sem dots, sem lógica extra.</p>
+    </header>
+
+    <div class="embla swippers-basic" data-embla-basic>
+        <div class="embla__viewport">
+            <div class="embla__container">
+                <div class="embla__slide"><div class="swippers-slide-card">Slide 1</div></div>
+                <div class="embla__slide"><div class="swippers-slide-card">Slide 2</div></div>
+                <div class="embla__slide"><div class="swippers-slide-card">Slide 3</div></div>
+            </div>
+        </div>
+
+        <div class="swippers-demo__buttons">
+            <button class="swippers-demo__button" type="button" data-embla-basic-prev>Anterior</button>
+            <button class="swippers-demo__button" type="button" data-embla-basic-next>Seguinte</button>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="https://unpkg.com/embla-carousel@9.0.0-rc01/embla-carousel.umd.js"></script>
+    <script src="~/js/swippers/basic.js" asp-append-version="true"></script>
+}

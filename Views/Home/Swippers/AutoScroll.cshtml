@@ -1,0 +1,137 @@
+@{
+    ViewData["Title"] = "Swippers - Auto Scroll";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/swippers/shared.css" asp-append-version="true" />
+}
+
+<section class="content-shell page-block swippers-demo">
+    <header class="swippers-demo__header">
+        <a class="swippers-demo__back" asp-controller="Home" asp-action="Swippers">Voltar a Swippers</a>
+        <h1 class="swippers-demo__title">Embla Auto Scroll</h1>
+        <p class="swippers-demo__intro">Mantive esta pagina no estilo da tua integracao manual para continuares a experimentar por cima.</p>
+    </header>
+
+    <div class="embla">
+        <div class="embla__viewport">
+            <div class="embla__container">
+                <div class="embla__slide"><div class="swippers-slide-card">Slide 1</div></div>
+                <div class="embla__slide"><div class="swippers-slide-card">Slide 2</div></div>
+                <div class="embla__slide"><div class="swippers-slide-card">Slide 3</div></div>
+            </div>
+        </div>
+
+        <div class="swippers-demo__buttons">
+            <button class="embla__prev swippers-demo__button" type="button">Scroll to prev</button>
+            <button class="embla__next swippers-demo__button" type="button">Scroll to next</button>
+            <button class="embla__toggle-autoscroll swippers-demo__button" type="button" aria-pressed="true">
+                Stop auto scroll
+            </button>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="https://unpkg.com/embla-carousel@9.0.0-rc01/embla-carousel.umd.js"></script>
+    <script src="https://unpkg.com/embla-carousel-auto-scroll@9.0.0-rc01/embla-carousel-auto-scroll.umd.js"></script>
+
+    <script type="text/javascript">
+        const wrapperNode = document.querySelector('.embla')
+        const viewportNode = wrapperNode.querySelector('.embla__viewport')
+        const prevButtonNode = wrapperNode.querySelector('.embla__prev')
+        const nextButtonNode = wrapperNode.querySelector('.embla__next')
+        const toggleButtonNode = wrapperNode.querySelector('.embla__toggle-autoscroll')
+
+        const emblaApi = EmblaCarousel(
+            viewportNode,
+            { loop: true },
+            [EmblaCarouselAutoScroll({ playOnInit: false, startDelay: 0 })]
+        )
+
+        const autoScroll = emblaApi.plugins().autoScroll
+        let userStopped = false
+        let resumeTimeoutId = null
+
+        function updateAutoScrollButton() {
+            const isPlaying = autoScroll?.isPlaying() === true
+            toggleButtonNode.textContent = isPlaying ? 'Stop auto scroll' : 'Start auto scroll'
+            toggleButtonNode.setAttribute('aria-pressed', String(isPlaying))
+        }
+
+        function startAutoScroll(delay = 0) {
+            autoScroll?.play(delay)
+            updateAutoScrollButton()
+        }
+
+        function stopAutoScroll() {
+            autoScroll?.stop()
+            updateAutoScrollButton()
+        }
+
+        function clearResumeTimeout() {
+            if (resumeTimeoutId !== null) {
+                window.clearTimeout(resumeTimeoutId)
+                resumeTimeoutId = null
+            }
+        }
+
+        function handleManualNavigation(navigate) {
+            const wasPlaying = autoScroll?.isPlaying() === true
+            clearResumeTimeout()
+            stopAutoScroll()
+            navigate()
+
+            if (!userStopped && wasPlaying) {
+                resumeTimeoutId = window.setTimeout(() => {
+                    startAutoScroll(2000)
+                    resumeTimeoutId = null
+                }, 0)
+            }
+        }
+
+        startAutoScroll()
+
+        prevButtonNode.addEventListener('click', () => {
+            console.log('prev click')
+            handleManualNavigation(() => emblaApi.goToPrev())
+        }, false)
+
+        nextButtonNode.addEventListener('click', () => {
+            console.log('next click')
+            handleManualNavigation(() => emblaApi.goToNext())
+        }, false)
+
+        toggleButtonNode.addEventListener('click', () => {
+            if (!autoScroll) return
+
+            if (autoScroll.isPlaying()) {
+                userStopped = true
+                clearResumeTimeout()
+                stopAutoScroll()
+            } else {
+                userStopped = false
+                startAutoScroll()
+            }
+        }, false)
+
+        const hoverTargetNode = wrapperNode.querySelector('.embla__viewport')
+
+        hoverTargetNode.addEventListener('mouseenter', () => {
+        stopAutoScroll()
+        })
+
+        hoverTargetNode.addEventListener('mouseleave', () => {
+        if (!userStopped) {
+        startAutoScroll()
+        }
+        })
+
+        emblaApi.on('autoscroll:play', updateAutoScrollButton)
+        emblaApi.on('autoscroll:stop', updateAutoScrollButton)
+        emblaApi.on('autoscroll:play', () => console.log('autoscroll play'))
+        emblaApi.on('autoscroll:stop', () => console.log('autoscroll stop'))
+
+        updateAutoScrollButton()
+    </script>
+}

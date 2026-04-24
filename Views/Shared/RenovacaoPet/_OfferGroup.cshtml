@@ -1,0 +1,15 @@
+@model OfferGroupViewModel
+
+<section class="pet-offer-group" aria-labelledby="offer-group-@Model.Id">
+    <header class="pet-offer-group__header">
+        <h2 id="offer-group-@Model.Id" class="subsection-title">@Model.Title</h2>
+        <p class="description-text">@Model.Description</p>
+    </header>
+
+    <div class="pet-offer-group__list">
+        @foreach (var offer in Model.PetOffers)
+        {
+            <partial name="~/Views/Shared/RenovacaoPet/_PetOfferCard.cshtml" model="offer" />
+        }
+    </div>
+</section>
